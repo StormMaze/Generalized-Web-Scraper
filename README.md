@@ -1,11 +1,11 @@
-# General Purpose Website Scraper
+# Generalized Website Scraper
 
-Scrapes any (server-rendered) webpage for its content like metadata, headings, links, images, tables, structured data, a best guess "main content" extraction for articles/blog posts. You can also pull your own custom fields with CSS selectors, and optionally crawl multiple pages on the same domain.
+Scrapes any (server-rendered) webpage for its content like metadata, headings, links, images, tables, structured data, a best guess "main content" extraction for articles/blog posts. You can also pull your own custom fields with CSS selectors and optionally crawl multiple pages on the same domain.
 
 ## Setup
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirement.txt
 ```
 
 ## Usage
@@ -13,13 +13,13 @@ pip install -r requirements.txt
 Scrape a single page:
 
 ```bash
-python general_scraper.py "https://example.com/some-page"
+python scraper.py "https://example.com/some-page"
 ```
 
 Save to a file:
 
 ```bash
-python general_scraper.py "<url>" -o result.json
+python scraper.py "<url>" -o result.json
 ```
 
 ### Custom fields (works on literally any layout)
@@ -36,7 +36,7 @@ python general_scraper.py "https://shop.example.com/product/123" \
 - `name=selector` → grabs the element's text
 - `name=selector@attribute` → grabs that attribute instead (e.g. `@href`,
   `@src`, `@data-price`)
-- If a selector matches multiple elements, you get a list back; if it matches one, you get a single value.
+- If a selector matches multiple elements you get a list back and if it matches one, you get a single value.
 
 ### Crawling multiple pages
 
@@ -44,7 +44,7 @@ python general_scraper.py "https://shop.example.com/product/123" \
 python general_scraper.py "<url>" --crawl --max-pages 20 --delay 1.5
 ```
 
-This does a breadth first crawl following same domain links found on each page, up to `--max-pages`, waiting `--delay` seconds between requests. It checks `robots.txt` before fetching each page unless you pass `--ignore-robots`.
+This does a breadth first crawl following same domain links found on each page up to `--max-pages`, waiting `--delay` seconds between requests. It checks `robots.txt` before fetching each page unless you pass `--ignore-robots`.
 
 ## What you get back
 
@@ -70,12 +70,12 @@ For each page:
 }
 ```
 
-When `--crawl` is used, the output is a list of these objects, one per page visited.
+When `--crawl` is used the output is a list of these objects, one per page visited.
 Missing fields come back as `null` rather than crashing the run.
 
 ## Limitations
 
-- **JavaScript-rendered sites**: this fetches raw HTML, it doesn't run a browser. If a site builds its content client-side and the raw response is mostly empty `<div>`s, this won't see that content.
+- **JavaScript-rendered sites**: this fetches raw HTML and it doesn't run a browser. If a site builds its content client-side and the raw response is mostly empty `<div>`s, this won't see that content.
 
 - **Cloudflare / anti-bot protection**: some sites block plain HTTP clients outright. A 403 here usually means that.
 
